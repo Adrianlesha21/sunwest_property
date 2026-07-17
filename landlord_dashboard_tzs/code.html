@@ -1,0 +1,327 @@
+<!DOCTYPE html><html class="light" lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">try{
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-highest": "#d3e4fe",
+                    "surface-tint": "#435b9f",
+                    "surface-container-low": "#eff4ff",
+                    "surface": "#f8f9ff",
+                    "surface-bright": "#f8f9ff",
+                    "error": "#ba1a1a",
+                    "on-tertiary-container": "#c88000",
+                    "surface-variant": "#d3e4fe",
+                    "secondary-fixed-dim": "#4edea3",
+                    "on-primary-fixed-variant": "#2a4386",
+                    "outline": "#757682",
+                    "on-primary-fixed": "#00174a",
+                    "on-error-container": "#93000a",
+                    "tertiary-container": "#3c2300",
+                    "inverse-primary": "#b3c5ff",
+                    "on-surface": "#0b1c30",
+                    "primary-container": "#002366",
+                    "on-secondary-fixed-variant": "#005236",
+                    "outline-variant": "#c5c6d2",
+                    "secondary": "#006c49",
+                    "primary-fixed-dim": "#b3c5ff",
+                    "inverse-surface": "#213145",
+                    "on-secondary-fixed": "#002113",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed": "#6ffbbe",
+                    "primary": "#00113a",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-container": "#6cf8bb",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed-variant": "#653e00",
+                    "background": "#f8f9ff",
+                    "on-background": "#0b1c30",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-high": "#dce9ff",
+                    "tertiary-fixed": "#ffddb8",
+                    "on-secondary": "#ffffff",
+                    "surface-dim": "#cbdbf5",
+                    "on-tertiary-fixed": "#2a1700",
+                    "on-surface-variant": "#444650",
+                    "tertiary": "#201100",
+                    "inverse-on-surface": "#eaf1ff",
+                    "primary-fixed": "#dbe1ff",
+                    "tertiary-fixed-dim": "#ffb95f",
+                    "on-secondary-container": "#00714d",
+                    "on-primary": "#ffffff",
+                    "on-primary-container": "#758dd5",
+                    "surface-container": "#e5eeff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sm": "8px",
+                    "md": "16px",
+                    "lg": "24px",
+                    "xs": "4px",
+                    "xl": "32px",
+                    "gutter": "16px",
+                    "margin-desktop": "40px",
+                    "base": "4px",
+                    "margin-mobile": "16px"
+            },
+            "fontFamily": {
+                    "headline-sm": ["Plus Jakarta Sans"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["26px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    }catch(_e){}</script></head><body class="font-body-md text-body-md pb-24 md:pb-0">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface border-b border-outline-variant flex justify-between items-center px-margin-mobile py-sm w-full">
+<div class="flex items-center gap-sm cursor-pointer active:scale-95 duration-150">
+<span class="material-symbols-outlined text-primary" data-icon="business_center" data-original-icon="business_center">business_center</span>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">SPMS</h1>
+</div>
+<div class="flex items-center gap-md"><div class="hidden md:flex items-center gap-sm border-r border-outline-variant pr-md mr-xs"><div class="flex items-center gap-xs cursor-pointer hover:bg-surface-container-low px-2 py-1 rounded transition-colors"><span class="material-symbols-outlined text-on-surface-variant text-sm" style="font-size: 18px;">payments</span><span class="text-label-md font-bold text-on-surface-variant">TZS</span><span class="material-symbols-outlined text-on-surface-variant text-sm" style="font-size: 14px;">expand_more</span></div><div class="flex items-center gap-xs cursor-pointer hover:bg-surface-container-low px-2 py-1 rounded transition-colors"><span class="material-symbols-outlined text-on-surface-variant text-sm" style="font-size: 18px;">language</span><span class="text-label-md font-bold text-on-surface-variant">EN</span><span class="material-symbols-outlined text-on-surface-variant text-sm" style="font-size: 14px;">expand_more</span></div></div>
+<div class="hidden md:flex gap-md items-center">
+<span class="text-primary font-bold font-label-md text-label-md">Dashboard</span>
+<span class="text-on-surface-variant hover:bg-surface-container-low transition-colors px-2 py-1 rounded cursor-pointer font-label-md text-label-md">Units</span>
+<span class="text-on-surface-variant hover:bg-surface-container-low transition-colors px-2 py-1 rounded cursor-pointer font-label-md text-label-md">Rent &amp; Bills</span>
+<span class="text-on-surface-variant hover:bg-surface-container-low transition-colors px-2 py-1 rounded cursor-pointer font-label-md text-label-md">Tenants</span>
+</div>
+<div class="w-10 h-10 rounded-full border-2 border-primary-fixed flex items-center justify-center overflow-hidden cursor-pointer active:scale-95 transition-transform">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a middle-aged property manager in high-end business casual attire. The lighting is soft and flattering, typical of a corporate studio portrait. The background is a clean, neutral gray with subtle depth. The overall aesthetic is professional, reliable, and modern, fitting a high-end property management application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5q5B4N56vbRBqlUVawLk6LgtgCPNX2HCg9PPC_TYXWSpDX2Ev30k_2fl3X0XDOYRLktsPpzx5Lmf-3aSEL0wXGz2bn3SIXFNVLwYA3dfsHqKWy3Gre0Py_wafEBxm07TbHO7giGplEvOL4460U571dYOBYEahtMMQAijupa94EFzS707L8qeKm6liN0E6aKIt52t0ng9hGMxy13mIsdUz2jrkOtZGrAcBgeseBW9ddUD_FywxD18yfYeBrLss51N-rLojnpbfjA">
+</div>
+</div>
+</header>
+<main class="mt-20 px-margin-mobile max-w-7xl mx-auto space-y-lg">
+<!-- Welcome Message -->
+<section class="py-sm">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-primary">Good Morning, Landlord</h2>
+<p class="text-on-surface-variant font-body-md text-body-md">Here's your property portfolio performance for May.</p>
+</section>
+<!-- Financial Summary Card (Bento Pattern) -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="bg-surface-container-lowest border border-outline-variant p-lg rounded-xl shadow-sm flex flex-col justify-between h-40">
+<div class="flex justify-between items-start">
+<span class="text-on-surface-variant font-label-md text-label-md uppercase tracking-wider">Total Revenue This Month</span>
+<span class="material-symbols-outlined text-secondary" data-icon="trending_up">trending_up</span>
+</div>
+<div>
+<h3 class="font-headline-lg text-headline-lg text-primary">14,500/=</h3>
+<div class="flex items-center gap-xs mt-xs">
+<span class="text-secondary font-label-md text-label-md">+12.5%</span>
+<span class="text-outline font-label-md text-label-md">vs last month</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant p-lg rounded-xl shadow-sm flex flex-col justify-between h-40">
+<div class="flex justify-between items-start">
+<span class="text-on-surface-variant font-label-md text-label-md uppercase tracking-wider">Outstanding Dues</span>
+<span class="material-symbols-outlined text-error" data-icon="warning">warning</span>
+</div>
+<div>
+<h3 class="font-headline-lg text-headline-lg text-primary">1,200/=</h3>
+<div class="flex items-center gap-xs mt-xs text-error">
+<span class="material-symbols-outlined text-sm" data-icon="schedule" style="font-size: 14px;">schedule</span>
+<span class="font-label-md text-label-md">Action Required</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Quick Alerts (Horizontal Scroll) -->
+<section class="space-y-sm">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Quick Alerts</h3>
+<div class="flex overflow-x-auto no-scrollbar gap-sm pb-xs">
+<!-- Overdue Chip -->
+<div class="flex-shrink-0 flex items-center gap-sm bg-error-container/10 border border-error/20 px-md py-sm rounded-full cursor-pointer hover:bg-error-container/20 transition-colors">
+<div class="w-2 h-2 rounded-full bg-error animate-pulse"></div>
+<span class="text-error font-label-md text-label-md">Unit 204 Rent Overdue</span>
+<span class="material-symbols-outlined text-error text-[18px]" data-icon="chevron_right">chevron_right</span>
+</div>
+<!-- Bill Due Chip -->
+<div class="flex-shrink-0 flex items-center gap-sm bg-tertiary-fixed-dim/10 border border-tertiary-fixed-dim/30 px-md py-sm rounded-full cursor-pointer hover:bg-tertiary-fixed-dim/20 transition-colors">
+<div class="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></div>
+<span class="text-on-tertiary-container font-label-md text-label-md">Water Bill Due in 3 days</span>
+<span class="material-symbols-outlined text-on-tertiary-container text-[18px]" data-icon="chevron_right">chevron_right</span>
+</div>
+<!-- Vacant Chip -->
+<div class="flex-shrink-0 flex items-center gap-sm bg-surface-variant px-md py-sm rounded-full cursor-pointer hover:bg-outline-variant transition-colors">
+<div class="w-2 h-2 rounded-full bg-outline"></div>
+<span class="text-on-surface-variant font-label-md text-label-md">Unit 401 Vacant</span>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+</section>
+<!-- Building Overview (Stacked Representation) -->
+<section class="space-y-md">
+<div class="flex justify-between items-end">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Building Overview</h3>
+<span class="text-primary font-label-md text-label-md cursor-pointer hover:underline">View All Units</span>
+</div>
+<div class="flex flex-col gap-sm">
+<!-- Floor 4 -->
+<div class="group relative bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex items-center justify-between hover:border-primary transition-all duration-300 cursor-pointer overflow-hidden">
+<div class="flex items-center gap-md">
+<div class="bg-primary-container text-white w-12 h-12 rounded-lg flex flex-col items-center justify-center">
+<span class="text-[10px] uppercase font-bold">FL</span>
+<span class="font-headline-sm">4</span>
+</div>
+<div>
+<p class="font-headline-sm text-primary">Floor 4</p>
+<p class="text-on-surface-variant text-label-md">Premium Penthouse Suites</p>
+</div>
+</div>
+<div class="flex items-center gap-lg">
+<div class="text-right">
+<span class="block font-bold text-secondary font-body-md">3 Occupied</span>
+<span class="block text-outline font-label-md">1 Vacant</span>
+</div>
+<div class="w-16 h-2 bg-surface-container rounded-full overflow-hidden flex">
+<div class="w-3/4 bg-secondary h-full"></div>
+<div class="w-1/4 bg-outline-variant h-full"></div>
+</div>
+</div>
+</div>
+<!-- Floor 3 -->
+<div class="group relative bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex items-center justify-between hover:border-primary transition-all duration-300 cursor-pointer overflow-hidden">
+<div class="flex items-center gap-md">
+<div class="bg-primary-container text-white w-12 h-12 rounded-lg flex flex-col items-center justify-center">
+<span class="text-[10px] uppercase font-bold">FL</span>
+<span class="font-headline-sm">3</span>
+</div>
+<div>
+<p class="font-headline-sm text-primary">Floor 3</p>
+<p class="text-on-surface-variant text-label-md">Residential Units</p>
+</div>
+</div>
+<div class="flex items-center gap-lg">
+<div class="text-right">
+<span class="block font-bold text-secondary font-body-md">4 Occupied</span>
+<span class="block text-outline font-label-md">0 Vacant</span>
+</div>
+<div class="w-16 h-2 bg-secondary rounded-full"></div>
+</div>
+</div>
+<!-- Floor 2 -->
+<div class="group relative bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex items-center justify-between hover:border-primary transition-all duration-300 cursor-pointer overflow-hidden">
+<div class="flex items-center gap-md">
+<div class="bg-primary-container text-white w-12 h-12 rounded-lg flex flex-col items-center justify-center">
+<span class="text-[10px] uppercase font-bold">FL</span>
+<span class="font-headline-sm">2</span>
+</div>
+<div>
+<p class="font-headline-sm text-primary">Floor 2</p>
+<p class="text-on-surface-variant text-label-md">Residential Units</p>
+</div>
+</div>
+<div class="flex items-center gap-lg">
+<div class="text-right">
+<span class="block font-bold text-secondary font-body-md">2 Occupied</span>
+<span class="block text-error font-label-md">2 Vacant</span>
+</div>
+<div class="w-16 h-2 bg-surface-container rounded-full overflow-hidden flex">
+<div class="w-1/2 bg-secondary h-full"></div>
+<div class="w-1/2 bg-outline-variant h-full"></div>
+</div>
+</div>
+</div>
+<!-- Floor 1 -->
+<div class="group relative bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex items-center justify-between hover:border-primary transition-all duration-300 cursor-pointer overflow-hidden">
+<div class="flex items-center gap-md">
+<div class="bg-primary-container text-white w-12 h-12 rounded-lg flex flex-col items-center justify-center">
+<span class="text-[10px] uppercase font-bold">FL</span>
+<span class="font-headline-sm">1</span>
+</div>
+<div>
+<p class="font-headline-sm text-primary">Floor 1</p>
+<p class="text-on-surface-variant text-label-md">Commercial Lobby &amp; Units</p>
+</div>
+</div>
+<div class="flex items-center gap-lg">
+<div class="text-right">
+<span class="block font-bold text-secondary font-body-md">1 Occupied</span>
+<span class="block text-error font-label-md">1 Vacant</span>
+</div>
+<div class="w-16 h-2 bg-surface-container rounded-full overflow-hidden flex">
+<div class="w-1/2 bg-secondary h-full"></div>
+<div class="w-1/2 bg-outline-variant h-full"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Subtle Visual Separator -->
+<div class="h-16"></div>
+</main>
+<!-- BottomNavBar -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 bg-surface/80 backdrop-blur-md border-t border-outline-variant shadow-sm pb-safe h-16 flex justify-around items-center px-4">
+<div class="flex flex-col items-center justify-center text-primary bg-primary-container/10 rounded-xl px-3 py-1 active:scale-90 transition-transform duration-200 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-90 transition-transform duration-200 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="domain">domain</span>
+<span class="font-label-md text-label-md">Units</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-90 transition-transform duration-200 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-label-md text-label-md">Rent &amp; Bills</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-90 transition-transform duration-200 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-md text-label-md">Tenants</span>
+</div>
+</nav>
+<!-- FAB for Quick Property Add -->
+<button class="fixed bottom-20 right-6 md:bottom-10 md:right-10 w-14 h-14 bg-primary text-white rounded-full shadow-lg flex items-center justify-center active:scale-90 transition-transform z-40">
+<span class="material-symbols-outlined text-[28px]" data-icon="add">add</span>
+</button>
+<script>
+        // Simple Interaction logic for card hovering and ripple-like feel
+        document.querySelectorAll('.active\\:scale-95').forEach(el => {
+            el.addEventListener('touchstart', () => el.classList.add('scale-95'));
+            el.addEventListener('touchend', () => el.classList.remove('scale-95'));
+        });
+
+        // Horizontal scroll sync or drag could be added here for the Chips
+        const chipsContainer = document.querySelector('.no-scrollbar');
+        let isDown = false;
+        let startX;
+        let scrollLeft;
+
+        chipsContainer.addEventListener('mousedown', (e) => {
+            isDown = true;
+            startX = e.pageX - chipsContainer.offsetLeft;
+            scrollLeft = chipsContainer.scrollLeft;
+        });
+        chipsContainer.addEventListener('mouseleave', () => {
+            isDown = false;
+        });
+        chipsContainer.addEventListener('mouseup', () => {
+            isDown = false;
+        });
+        chipsContainer.addEventListener('mousemove', (e) => {
+            if(!isDown) return;
+            e.preventDefault();
+            const x = e.pageX - chipsContainer.offsetLeft;
+            const walk = (x - startX) * 2;
+            chipsContainer.scrollLeft = scrollLeft - walk;
+        });
+    </script>
+</body></html>

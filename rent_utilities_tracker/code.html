@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Rent &amp; Utilities Tracker | SPMS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-highest": "#d3e4fe",
+                    "surface-tint": "#435b9f",
+                    "surface-container-low": "#eff4ff",
+                    "surface": "#f8f9ff",
+                    "surface-bright": "#f8f9ff",
+                    "error": "#ba1a1a",
+                    "on-tertiary-container": "#c88000",
+                    "surface-variant": "#d3e4fe",
+                    "secondary-fixed-dim": "#4edea3",
+                    "on-primary-fixed-variant": "#2a4386",
+                    "outline": "#757682",
+                    "on-primary-fixed": "#00174a",
+                    "on-error-container": "#93000a",
+                    "tertiary-container": "#3c2300",
+                    "inverse-primary": "#b3c5ff",
+                    "on-surface": "#0b1c30",
+                    "primary-container": "#002366",
+                    "on-secondary-fixed-variant": "#005236",
+                    "outline-variant": "#c5c6d2",
+                    "secondary": "#006c49",
+                    "primary-fixed-dim": "#b3c5ff",
+                    "inverse-surface": "#213145",
+                    "on-secondary-fixed": "#002113",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed": "#6ffbbe",
+                    "primary": "#00113a",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-container": "#6cf8bb",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed-variant": "#653e00",
+                    "background": "#f8f9ff",
+                    "on-background": "#0b1c30",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-high": "#dce9ff",
+                    "tertiary-fixed": "#ffddb8",
+                    "on-secondary": "#ffffff",
+                    "surface-dim": "#cbdbf5",
+                    "on-tertiary-fixed": "#2a1700",
+                    "on-surface-variant": "#444650",
+                    "tertiary": "#201100",
+                    "inverse-on-surface": "#eaf1ff",
+                    "primary-fixed": "#dbe1ff",
+                    "tertiary-fixed-dim": "#ffb95f",
+                    "on-secondary-container": "#00714d",
+                    "on-primary": "#ffffff",
+                    "on-primary-container": "#758dd5",
+                    "surface-container": "#e5eeff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sm": "8px",
+                    "md": "16px",
+                    "lg": "24px",
+                    "xs": "4px",
+                    "xl": "32px",
+                    "gutter": "16px",
+                    "margin-desktop": "40px",
+                    "base": "4px",
+                    "margin-mobile": "16px"
+            },
+            "fontFamily": {
+                    "headline-sm": ["Plus Jakarta Sans"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["26px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #f8f9ff;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-nav {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .segmented-control-track {
+            background-color: #F1F5F9;
+        }
+        .segmented-control-pill {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-shadow {
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-on-surface antialiased">
+<!-- Top AppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface border-b border-outline-variant flex justify-between items-center px-margin-mobile py-sm h-16">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-headline-md" data-icon="business_center">business_center</span>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">SPMS</h1>
+</div>
+<div class="w-10 h-10 rounded-full bg-primary-container/20 flex items-center justify-center border border-primary/10 overflow-hidden cursor-pointer active:scale-95 duration-150">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of a corporate property manager, mid-40s, with a friendly yet authoritative expression. The image is brightly lit with high-key lighting, maintaining a clean light-mode aesthetic. The background is a blurred modern office space with soft navy blue and white tones. High-end professional photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJkqPDhVenM-Xxh44SXpcgsUUibuX63NOKAyoCciArkvatAlrRHZexIo1UcPNKx1CFrhNUUj0d38w8JlGJzF8X9ulUjU_t2tKgJdZEZ_vIdS32PQB4Ve0HMHBXS38y5GZeORY4_hQZ972_GnTYEXUg4m9ddRLLYKObwPDSn7kyLdkpMCrj1_D_8mIN93Rc4ebrnkvg3umU_ty19cFK_jNQk9zHOqaEX-TJa-vJeVD1CL7VtRCjbQE_T1ZyQE4NMLng0EHvwd1Uog"/>
+</div>
+</header>
+<main class="pt-20 pb-24 px-margin-mobile max-w-2xl mx-auto">
+<!-- Page Header -->
+<div class="mb-lg">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">Rent &amp; Utilities</h2>
+<p class="text-on-surface-variant font-body-md">Track and manage monthly collections</p>
+</div>
+<!-- Segmented Control (Tabs) -->
+<div class="segmented-control-track p-1 rounded-xl flex items-center mb-lg relative">
+<button class="relative z-10 flex-1 py-2 text-label-md font-label-md text-primary transition-colors duration-200" id="tab-rent" onclick="switchTab(this, 0)">Rent</button>
+<button class="relative z-10 flex-1 py-2 text-label-md font-label-md text-on-surface-variant transition-colors duration-200" id="tab-electricity" onclick="switchTab(this, 25)">Electricity</button>
+<button class="relative z-10 flex-1 py-2 text-label-md font-label-md text-on-surface-variant transition-colors duration-200" id="tab-water" onclick="switchTab(this, 50)">Water</button>
+<button class="relative z-10 flex-1 py-2 text-label-md font-label-md text-on-surface-variant transition-colors duration-200" id="tab-trash" onclick="switchTab(this, 75)">Trash</button>
+<!-- Active Indicator Pill -->
+<div class="segmented-control-pill absolute top-1 bottom-1 left-1 w-[calc(25%-4px)] bg-surface-container-lowest rounded-lg shadow-sm border border-outline-variant/30 transform translate-x-0" id="tab-pill"></div>
+</div>
+<!-- Tenant Cards List -->
+<div class="space-y-md">
+<!-- Card 1: Paid -->
+<div class="bg-surface-container-lowest p-md rounded-xl border border-outline-variant card-shadow flex flex-col gap-md">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Sarah Jenkins</h3>
+<p class="text-body-md text-on-surface-variant">Unit 302</p>
+</div>
+<span class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-md text-label-md font-label-md">Paid</span>
+</div>
+<div class="flex items-end justify-between">
+<div>
+<p class="text-label-md text-on-surface-variant uppercase tracking-wider">Amount Due</p>
+<p class="font-headline-md text-headline-md text-primary">$1,450.00</p>
+</div>
+<button class="text-primary hover:bg-surface-container-low p-2 rounded-full transition-colors material-symbols-outlined" data-icon="receipt_long">receipt_long</button>
+</div>
+</div>
+<!-- Card 2: Overdue -->
+<div class="bg-surface-container-lowest p-md rounded-xl border border-outline-variant card-shadow flex flex-col gap-md">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Marcus Reed</h3>
+<p class="text-body-md text-on-surface-variant">Unit 105</p>
+</div>
+<span class="bg-rose-100 text-rose-700 px-3 py-1 rounded-md text-label-md font-label-md">Overdue</span>
+</div>
+<div>
+<p class="text-label-md text-on-surface-variant uppercase tracking-wider">Amount Due</p>
+<p class="font-headline-md text-headline-md text-error">$1,200.00</p>
+</div>
+<button class="w-full bg-primary text-surface-container-lowest py-3 rounded-full font-label-md text-label-md flex items-center justify-center gap-2 hover:opacity-90 active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined text-[18px]" data-icon="notifications_active">notifications_active</span>
+                    Send Reminder
+                </button>
+</div>
+<!-- Card 3: Pending -->
+<div class="bg-surface-container-lowest p-md rounded-xl border border-outline-variant card-shadow flex flex-col gap-md">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Elena Vance</h3>
+<p class="text-body-md text-on-surface-variant">Unit 402</p>
+</div>
+<span class="bg-amber-100 text-amber-700 px-3 py-1 rounded-md text-label-md font-label-md">Pending</span>
+</div>
+<div class="flex items-end justify-between">
+<div>
+<p class="text-label-md text-on-surface-variant uppercase tracking-wider">Amount Due</p>
+<p class="font-headline-md text-headline-md text-primary">$1,550.00</p>
+</div>
+<button class="text-on-surface-variant hover:bg-surface-container-low p-2 rounded-full transition-colors material-symbols-outlined" data-icon="more_vert">more_vert</button>
+</div>
+</div>
+<!-- Summary Card (Added for High-end UI) -->
+<div class="mt-xl p-lg rounded-2xl bg-primary text-surface-container-lowest relative overflow-hidden">
+<div class="relative z-10">
+<p class="text-label-md opacity-80 uppercase tracking-widest mb-1">Total Monthly Goal</p>
+<p class="text-headline-lg font-headline-lg mb-4">$42,800.00</p>
+<div class="w-full bg-surface-container-lowest/20 h-2 rounded-full overflow-hidden">
+<div class="bg-secondary-fixed w-[78%] h-full rounded-full"></div>
+</div>
+<p class="text-body-md mt-2 opacity-90">78% Collected ($33,384)</p>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-10">
+<span class="material-symbols-outlined text-[120px]" data-icon="monitoring">monitoring</span>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB for adding manual payment -->
+<button class="fixed right-margin-mobile bottom-24 w-14 h-14 rounded-full bg-primary text-white shadow-lg flex items-center justify-center active:scale-90 transition-transform z-40">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/80 glass-nav border-t border-outline-variant">
+<div class="flex justify-around items-center w-full h-16 px-4">
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md mt-1">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="domain">domain</span>
+<span class="font-label-md text-label-md mt-1">Units</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary bg-primary-container/10 rounded-xl px-3 py-1 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="payments" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="font-label-md text-label-md mt-1 font-bold">Rent &amp; Bills</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-md text-label-md mt-1">Tenants</span>
+</a>
+</div>
+</nav>
+<script>
+        function switchTab(element, position) {
+            const pill = document.getElementById('tab-pill');
+            const buttons = element.parentElement.querySelectorAll('button');
+            
+            // Move pill
+            pill.style.transform = `translateX(${position * 4}%)`;
+            
+            // Reset button colors
+            buttons.forEach(btn => {
+                btn.classList.remove('text-primary');
+                btn.classList.add('text-on-surface-variant');
+            });
+            
+            // Set active color
+            element.classList.remove('text-on-surface-variant');
+            element.classList.add('text-primary');
+        }
+
+        // Initialize first tab as active state styling if needed, although it's done via IDs/classes
+        document.addEventListener('DOMContentLoaded', () => {
+            // Logic to handle scroll-to-hide header or similar subtle effects
+            let lastScroll = 0;
+            window.addEventListener('scroll', () => {
+                const currentScroll = window.pageYOffset;
+                const header = document.querySelector('header');
+                if (currentScroll > lastScroll && currentScroll > 80) {
+                    header.style.transform = 'translateY(-100%)';
+                    header.style.transition = 'transform 0.3s ease';
+                } else {
+                    header.style.transform = 'translateY(0)';
+                }
+                lastScroll = currentScroll;
+            });
+        });
+    </script>
+</body></html>

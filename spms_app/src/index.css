@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* ── Global Mobile-First Foundations (ZipTravel pattern) ── */
+
+  /* Prevent horizontal overflow on all devices */
+  html, body {
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Remove tap highlight on iOS/Android — ZipTravel pattern */
+  body {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Smooth scroll with offset for fixed header */
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  /* iOS zoom prevention — inputs below 16px cause Safari to auto-zoom on focus.
+     ZipTravel enforces 16px minimum on mobile inputs to prevent this. */
+  @media screen and (max-width: 768px) {
+    input, select, textarea {
+      font-size: 16px !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* Hide scrollbar — Chrome, Safari and Opera */
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+  /* Hide scrollbar — IE, Edge and Firefox */
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Dynamic viewport height — accounts for mobile browser chrome (URL bar) */
+  .h-screen-dvh {
+    height: 100dvh;
+  }
+  .min-h-screen-dvh {
+    min-height: 100dvh;
+  }
+
+  /* Safe area insets for notched devices (iPhone X+, etc.) */
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .pt-safe {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  .pl-safe {
+    padding-left: env(safe-area-inset-left, 0px);
+  }
+  .pr-safe {
+    padding-right: env(safe-area-inset-right, 0px);
+  }
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background-color: #f8f9ff;
+  color: #00113a;
+}

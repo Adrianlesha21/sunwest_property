@@ -1,0 +1,62 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Diagnostic reports
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Directory for instrumented dirs built by nyc
+.nyc_output
+
+# Gatsby Files
+.cache/
+public
+
+# Active agents or artifacts folders
+.agents/
+prompt_draft.md
+walkthrough.md
+task.md
+implementation_plan.md
+
+# Dependency directories
+node_modules/
+jspm_packages/
+
+# Snowpack dependency directory; incremental build directory
+.snowpack/
+.next/
+.svelte-kit/
+
+# TypeScript cache
+*.tsbuildinfo
+
+# Optional npm cache directory
+.npm
+
+# Output directory
+dist/
+dist-ssr/
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+*.suo
+*.ntvsca*
+*.njsproj
+*.sln
+*.sw?
