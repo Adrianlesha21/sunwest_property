@@ -9,7 +9,7 @@ interface AppContextType {
   bills: Bill[];
   rates: Rates;
   login: (username: string, password: string) => Promise<boolean>;
-  signup: (username: string, email: string) => Promise<boolean>;
+  signup: (username: string, email: string, phone?: string, password?: string) => Promise<boolean>;
   logout: () => void;
   addUnit: (unitNumber: string, floor: number, status: 'occupied' | 'vacant') => void;
   toggleUnitStatus: (unitId: string) => void;
@@ -88,7 +88,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     tenants: Tenant[];
     bills: Bill[];
     rates: Rates;
-    registeredUsers?: { username: string; email: string }[];
+    registeredUsers?: User[];
     sentNoticeBillIds?: string[];
   }>(() => {
     const saved = localStorage.getItem('spms_data');
@@ -168,10 +168,21 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       });
       return true;
     }
+
+    const registered = state.registeredUsers || [];
+    const found = registered.find(u => 
+      (u.username.toLowerCase() === userLower || (u.phone && u.phone === username.trim())) && 
+      (u.password === password || (!u.password && password === 'password'))
+    );
+
+    if (found) {
+      setCurrentUser(found);
+      return true;
+    }
     return false;
   };
 
-  const signup = async (username: string, email: string): Promise<boolean> => {
+  const signup = async (username: string, email: string, phone?: string, password?: string): Promise<boolean> => {
     const registered = state.registeredUsers || [];
     if (registered.some(u => u.username.toLowerCase() === username.trim().toLowerCase()) || username.trim().toLowerCase() === 'admin') {
       throw new Error('Username already exists');
@@ -179,11 +190,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const newUser = {
       username,
       email,
+      phone: phone || '',
+      password: password || '',
     };
-    setCurrentUser(newUser);
+    setCurrentUser({ username, email });
     setState(prev => ({
       ...prev,
-      registeredUsers: [...(prev.registeredUsers || []), { username, email }],
+      registeredUsers: [...(prev.registeredUsers || []), newUser],
     }));
     return true;
   };

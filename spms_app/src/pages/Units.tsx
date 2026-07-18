@@ -29,8 +29,8 @@ export const Units: React.FC = () => {
       return;
     }
 
-    if (floor < 1 || floor > 20) {
-      setUnitError('Floor must be between 1 and 20');
+    if (floor < 0 || floor > 20) {
+      setUnitError('Floor must be between 0 (Ground) and 20');
       return;
     }
 
@@ -138,7 +138,9 @@ export const Units: React.FC = () => {
               const floorUnits = filteredUnits.filter(u => u.floor === floorNum);
               return (
                 <div key={floorNum} className="border-b border-outline-variant/50 pb-4 last:border-b-0 last:pb-0">
-                  <h4 className="text-label-md font-semibold text-outline uppercase tracking-wider mb-3">Floor {floorNum}</h4>
+                  <h4 className="text-label-md font-semibold text-outline uppercase tracking-wider mb-3">
+                    {floorNum === 0 ? 'Ground Floor' : `Floor ${floorNum}`}
+                  </h4>
                   <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-3">
                     {floorUnits.map(unit => {
                       const roomNo = unit.unitNumber || (unit as any).number || '';

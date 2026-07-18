@@ -6,21 +6,66 @@ export const initialRates: Rates = {
   electricityRate: 150,
 };
 
-export const initialUnits: Unit[] = [
-  { id: 'u101', unitNumber: '101', floor: 1, status: 'vacant', tenantId: null },
-  { id: 'u102', unitNumber: '102', floor: 1, status: 'occupied', tenantId: 't2' },
-  { id: 'u103', unitNumber: '102-C', floor: 1, status: 'occupied', tenantId: 't4' },
-  { id: 'u201', unitNumber: '201', floor: 2, status: 'occupied', tenantId: 't3' },
-  { id: 'u202', unitNumber: '202', floor: 2, status: 'vacant', tenantId: null },
-  { id: 'u203', unitNumber: '203', floor: 2, status: 'vacant', tenantId: null },
-  { id: 'u204', unitNumber: '204', floor: 2, status: 'occupied', tenantId: 't1' },
-];
+// Generate real units: Ground Floor (floor 0) has 18 units (G01 to G18)
+// Floor 1 to 4 have 10 units each (X01 to X10)
+const generateUnits = (): Unit[] => {
+  const unitsList: Unit[] = [];
+
+  // Ground Floor (floor 0): 18 units
+  for (let i = 1; i <= 18; i++) {
+    const numStr = i < 10 ? `0${i}` : `${i}`;
+    const unitNumber = `G${numStr}`;
+    const id = `uG${numStr}`;
+    unitsList.push({
+      id,
+      unitNumber,
+      floor: 0,
+      status: id === 'uG01' ? 'occupied' : 'vacant',
+      tenantId: id === 'uG01' ? 't4' : null,
+    });
+  }
+
+  // Floors 1 to 4: 10 units each
+  for (let floor = 1; floor <= 4; floor++) {
+    for (let i = 1; i <= 10; i++) {
+      const numStr = i < 10 ? `0${i}` : `${i}`;
+      const unitNumber = `${floor}${numStr}`;
+      const id = `u${floor}${numStr}`;
+      
+      let status: 'occupied' | 'vacant' = 'vacant';
+      let tenantId: string | null = null;
+
+      if (id === 'u102') {
+        status = 'occupied';
+        tenantId = 't2';
+      } else if (id === 'u201') {
+        status = 'occupied';
+        tenantId = 't3';
+      } else if (id === 'u204') {
+        status = 'occupied';
+        tenantId = 't1';
+      }
+
+      unitsList.push({
+        id,
+        unitNumber,
+        floor,
+        status,
+        tenantId,
+      });
+    }
+  }
+
+  return unitsList;
+};
+
+export const initialUnits: Unit[] = generateUnits();
 
 export const initialTenants: Tenant[] = [
   { id: 't1', name: 'Sarah Jenkins', email: 'sarah.j@example.com', phone: '+255 712 345 678', currentUnitId: 'u204' },
   { id: 't2', name: 'Marcus Thorne', email: 'marcus.t@example.com', phone: '+255 784 999 888', currentUnitId: 'u102' },
   { id: 't3', name: 'John Doe', email: 'john.d@example.com', phone: '+255 655 123 456', currentUnitId: 'u201' },
-  { id: 't4', name: 'Commercial Corp', email: 'finance@commcorp.com', phone: '+255 777 123 456', currentUnitId: 'u103' },
+  { id: 't4', name: 'Commercial Corp', email: 'finance@commcorp.com', phone: '+255 777 123 456', currentUnitId: 'uG01' },
 ];
 
 export const initialBills: Bill[] = [
@@ -36,6 +81,6 @@ export const initialBills: Bill[] = [
   { id: 'b4', unitId: 'u201', type: 'rent', amount: 1200, rate: 1200, billingPeriod: 'May 2026', status: 'paid', dueDate: '2026-05-01', paidDate: '2026-05-02' },
   { id: 'b5', unitId: 'u201', type: 'electricity', amount: 350, rate: 150, billingPeriod: 'May 2026', status: 'overdue', dueDate: '2026-05-10' },
 
-  // Commercial Corp (u103) - Paid large rent lease (To sum up to exact $14,500 total revenue)
-  { id: 'b7', unitId: 'u103', type: 'rent', amount: 12100, rate: 12100, billingPeriod: 'May 2026', status: 'paid', dueDate: '2026-05-01', paidDate: '2026-05-01' },
+  // Commercial Corp (uG01) - Paid large rent lease (To sum up to exact $14,500 total revenue)
+  { id: 'b7', unitId: 'uG01', type: 'rent', amount: 12100, rate: 12100, billingPeriod: 'May 2026', status: 'paid', dueDate: '2026-05-01', paidDate: '2026-05-01' },
 ];
