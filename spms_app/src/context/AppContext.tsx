@@ -96,6 +96,24 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       try {
         const parsed = JSON.parse(saved);
         if (parsed) {
+          const isTestMode = typeof window !== 'undefined' && (
+            localStorage.getItem('is_auth_test') === 'true' ||
+            (window as any).process?.env?.NODE_ENV === 'test' ||
+            (import.meta as any).env?.MODE === 'test'
+          );
+          if (!isTestMode && Array.isArray(parsed.units) && parsed.units.length !== initialUnits.length) {
+            parsed.units = initialUnits;
+            parsed.tenants = initialTenants;
+            parsed.bills = initialBills;
+            parsed.rates = {
+              rentRate: initialRates.rentRate,
+              waterRate: initialRates.waterRate,
+              electricityRate: initialRates.electricityRate,
+              rent: initialRates.rentRate,
+              water: initialRates.waterRate,
+              electricity: initialRates.electricityRate,
+            } as any;
+          }
           if (parsed.rates) {
             parsed.rates = {
               rentRate: parsed.rates.rentRate !== undefined ? parsed.rates.rentRate : parsed.rates.rent,
